@@ -1,6 +1,13 @@
+<script setup>
+import PageHero from '@/components/PageHero.vue'
+</script>
+
 <template>
-  <section>
-    <h1>404 - Halaman tidak ditemukan</h1>
-    <RouterLink to="/">Kembali ke Home</RouterLink>
-  </section>
+  <PageHero
+    eyebrow="404"
+    title="Halaman tidak ditemukan."
+    lead="Alamat yang kamu buka tidak ada atau sudah dipindahkan."
+  >
+    <RouterLink to="/" class="btn btn--primary">Kembali ke Home</RouterLink>
+  </PageHero>
 </template>
