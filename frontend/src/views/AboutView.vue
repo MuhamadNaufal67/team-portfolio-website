@@ -1,6 +1,13 @@
+<script setup>
+import PageHero from '@/components/PageHero.vue'
+import PlaceholderPanel from '@/components/PlaceholderPanel.vue'
+</script>
+
 <template>
-  <section>
-    <h1>About Team</h1>
-    <p>Placeholder: daftar ProfileCard anggota tim (SCRUM-26).</p>
-  </section>
+  <PageHero
+    eyebrow="ABOUT TEAM"
+    title="Portofolio kelompok."
+    lead="Profil enam anggota tim beserta peran dan fitur yang dipegang masing-masing."
+  />
+  <PlaceholderPanel ticket="SCRUM-62">Daftar ProfileCard anggota tim.</PlaceholderPanel>
 </template>

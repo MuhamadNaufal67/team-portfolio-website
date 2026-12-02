@@ -1,16 +1,266 @@
-/* Style global. Design system (warna, tipografi, spacing) dari SCRUM-17 ditambahkan di sini. */
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  /* Warna */
+  --color-ink: #231a14;
+  --color-ink-muted: #5a4a3a;
+  --color-paper: #faf6ef;
+  --color-cream: #fbf3e4;
+  --color-sand: #f1e9db;
+  --color-line: #e4d9c8;
+  --color-gold: #f5b20a;
+  --color-ochre-text: #8a5a14;
+  --color-footer-text: #d9cfc0; /* teks di atas latar ink (footer) */
+  --color-footer-divider: rgba(217, 207, 192, 0.2); /* = footer-text, 20% */
+
+  /* Hero "jam emas": langit pagi di atas meja kerja.
+     Lapisan (atas ke bawah): pudar ke paper di dasar, glare terang kiri atas,
+     cahaya coral kanan, rona pink bawah, lalu dasar marigold → madu.
+     Ukuran cahaya dalam px (bukan %) agar tetap bulat di hero pendek maupun tinggi. */
+  --color-sun-glare: rgba(255, 248, 220, 0.95);
+  --color-sun-coral: rgba(255, 122, 92, 0.5);
+  --color-sun-blush: rgba(255, 150, 178, 0.45);
+  --gradient-hero:
+    linear-gradient(180deg, transparent 72%, var(--color-paper) 100%),
+    radial-gradient(520px 440px at 6% 0%, var(--color-sun-glare) 0%, transparent 70%),
+    radial-gradient(560px 480px at 98% 20%, var(--color-sun-coral) 0%, transparent 70%),
+    radial-gradient(640px 360px at 28% 100%, var(--color-sun-blush) 0%, transparent 70%),
+    linear-gradient(170deg, #ffbf1f 0%, #ffcb3d 38%, #ffd977 70%, #ffe9b0 100%);
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Tipografi */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Jarak (kelipatan 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* Bentuk & kedalaman */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 14px 28px rgba(60, 40, 0, 0.28), 0 0 0 1px rgba(35, 26, 20, 0.14);
+  --radius-xl: 24px;
+
+  /* Lapisan tipis ink untuk status interaktif (hover/aktif). */
+  --color-ink-wash: rgba(35, 26, 20, 0.08);
+  --color-ink-wash-soft: rgba(35, 26, 20, 0.05);
+
+  /* Navbar pill melayang */
+  --navbar-gap: 12px;
+  --navbar-height: 64px;
+  --navbar-offset: 88px; /* gap atas + tinggi + gap bawah */
+  --navbar-bg: rgba(251, 243, 228, 0.72);
+  --navbar-bg-solid: rgba(251, 243, 228, 0.92);
+  --navbar-border: rgba(35, 26, 20, 0.08);
+  --shadow-navbar: 0 8px 24px rgba(60, 40, 0, 0.12);
+
+  /* Kartu anggota */
+  --color-card: #fffaf0;
+  --color-card-border: rgba(35, 26, 20, 0.12);
+  --color-highlight: #fffdf7; /* dicampur ke photoTint untuk gradient placeholder */
+  --radius-card: 18px;
+  --radius-photo: 12px;
+  --shadow-member: 0 2px 4px rgba(60, 40, 0, 0.12), 0 18px 32px rgba(60, 40, 0, 0.22);
+  --shadow-member-raised: 0 4px 8px rgba(60, 40, 0, 0.14), 0 30px 52px rgba(60, 40, 0, 0.3);
+
+  /* Layout & aksesibilitas */
+  --container: 70rem;
+  --tap-min: 44px;
+}
+
+/* ==========================================================================
+   Dasar
+   ========================================================================== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-main {
-  padding: 1rem;
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Utilitas
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ochre-text);
+}
+
+/* Permukaan hero: gradient jam emas + grain halus seperti permukaan meja. */
+.surface-sunrise {
+  position: relative;
+  isolation: isolate;
+  background: var(--gradient-hero);
+}
+
+.surface-sunrise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--texture-grain);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  /* Grain ikut memudar bersama gradient di dasar hero. */
+  mask-image: linear-gradient(180deg, black 60%, transparent 100%);
+}
+
+/* Label kecil berbentuk pil, untuk dipakai di atas permukaan berwarna. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid rgba(35, 26, 20, 0.14);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-ink-muted);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+/* ==========================================================================
+   Gerak yang dikurangi
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

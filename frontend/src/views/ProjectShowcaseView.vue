@@ -1,6 +1,15 @@
+<script setup>
+import PageHero from '@/components/PageHero.vue'
+import PlaceholderPanel from '@/components/PlaceholderPanel.vue'
+</script>
+
 <template>
-  <section>
-    <h1>Project Showcase</h1>
-    <p>Placeholder: grid ProjectCard, search, dan filter kategori (SCRUM-28, SCRUM-33).</p>
-  </section>
+  <PageHero
+    eyebrow="PROJECTS"
+    title="Proyek yang kami kerjakan."
+    lead="Kumpulan proyek tim, lengkap dengan kategori dan teknologi yang dipakai."
+  />
+  <PlaceholderPanel ticket="SCRUM-28, SCRUM-33">
+    Grid ProjectCard, pencarian, dan filter kategori.
+  </PlaceholderPanel>
 </template>
